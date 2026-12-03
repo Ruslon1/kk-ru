@@ -1,6 +1,8 @@
-# KK→RU Neural Machine Translation
+# Audar: Kazakh-to-Russian Translation
 
-Переводчик с казахского на русский. Основная модель P0 — encoder–decoder
+Переводчик с казахского на русский. Публикуемое имя модели —
+**Audar-202M-KK-RU**; P0 остаётся именем исходного эксперимента в конфигах,
+checkpoints и отчётах. Основная модель P0 — encoder–decoder
 на **~202M параметров** с Pre-LN, RMSNorm, RoPE, QK-Norm и SwiGLU, обученный
 с нуля. Для сравнения реализована discrete-diffusion модель на **~223M параметров**.
 
@@ -8,6 +10,38 @@
 197M T5, опубликованные FLORES+ kk→ru BLEU 18.8 / chrF 48.7 / COMET 86.7.
 P0 дополнительно обучали на переводах NLLB, поэтому обучающие данные различаются.
 Результаты и условия сравнения описаны в [техническом отчёте](docs/p0-report/README.md).
+
+## Hugging Face
+
+Подготовить самостоятельный пакет Audar с FP32-весами `safetensors`,
+tokenizer, кодом inference и model card:
+
+```bash
+python -m pip install -e '.[hub]'
+PYTHONPATH=src python scripts/publish_model.py \
+  --repo-id rruslan1/Audar-202M-KK-RU
+python dist/Audar-202M-KK-RU/translate.py 'Мен Алматыда тұрамын.'
+```
+
+Каталог `--output` должен быть новым: существующие пакеты не перезаписываются.
+Для загрузки добавь `--upload` и используй авторизованный Hugging Face аккаунт.
+Скрипт создаёт приватный model repository и отказывается загружать файлы в
+публичный репозиторий. Для повторной сборки укажи новый `--output`.
+Пример карточки и standalone CLI находятся в `docs/huggingface/`.
+Checkpoint, метрики и tokenizer проверяются при подготовке. Публикация не
+включает optimizer, тренировочные данные или материалы презентации.
+
+Python API после установки библиотеки:
+
+```python
+from kk_ru.inference import AudarTranslator
+
+translator = AudarTranslator.from_pretrained("rruslan1/Audar-202M-KK-RU")
+print(translator.translate(["Мен Алматыда тұрамын."]))
+```
+
+Это кастомный PyTorch-пакет, а не checkpoint для Transformers AutoModel.
+Условия лицензирования для публичного или коммерческого релиза пока не определены.
 
 ## Структура
 

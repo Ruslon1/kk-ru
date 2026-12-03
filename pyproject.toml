@@ -5,13 +5,14 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "kk-ru"
 version = "0.1.0"
-description = "KK→RU machine translation: Transformer encoder–decoder (~200M), trained from scratch"
+description = "Audar: Kazakh-to-Russian Transformer encoder–decoder (~202M), trained from scratch"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []
 
 [project.optional-dependencies]
 test = ["pytest"]
+hub = ["torch>=2.5", "sentencepiece>=0.2", "PyYAML>=6", "safetensors>=0.5", "huggingface_hub>=1.0"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
