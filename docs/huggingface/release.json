@@ -2,7 +2,7 @@
   "repo_id": "rruslan1/Audar-202M-KK-RU",
   "url": "https://huggingface.co/rruslan1/Audar-202M-KK-RU",
   "private": true,
-  "revision": "4e31812e84131c40d2777098403cbc0f9788afcb",
+  "revision": "b5615bd9714c30970cfc4935874c2d57d437257c",
   "initial_revision": "31d33cc181c7925c8e8bcce064a46c32ee4d6476",
   "model_weight_bytes": 811247816,
   "model_safetensors_sha256": "bd55f88641e3b9f7e3a966cd78712dba2a48ce73603699c9857dc5317810ced3",
