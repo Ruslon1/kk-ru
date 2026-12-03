@@ -33,6 +33,25 @@ def write_json(path: Path, value: object) -> None:
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def comparison_markdown(comparison: dict) -> str:
+    lines = [
+        "| Model | Parameters | BLEU ↑ | chrF ↑ | chrF++ ↑ | TER ↓ | COMET ↑ |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for row in sorted(comparison["results"], key=lambda item: item["bleu"], reverse=True):
+        name = row["model"]
+        if row["source"] == "published":
+            name += "†"
+        if row["model"] == MODEL_NAME:
+            name = f"**{name}**"
+        scores = [f"{row[key]:.2f}" if key in row else "—"
+                  for key in ("bleu", "chrf", "chrf++", "ter", "comet")]
+        if row.get("comet_source") == "published":
+            scores[-1] += "†"
+        lines.append("| " + " | ".join([name, row["parameters"], *scores]) + " |")
+    return "\n".join(lines)
+
+
 def export_bundle(cfg: Config, checkpoint: Path, output: Path) -> dict:
     """Export FP32 weights and the exact architecture used to load them."""
     output.mkdir(parents=True, exist_ok=False)

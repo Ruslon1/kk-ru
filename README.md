@@ -13,6 +13,9 @@ P0 дополнительно обучали на переводах NLLB, по�
 
 ## Hugging Face
 
+Приватный репозиторий: [rruslan1/Audar-202M-KK-RU](https://huggingface.co/rruslan1/Audar-202M-KK-RU).
+Для скачивания нужна авторизация аккаунтом с доступом к модели.
+
 Подготовить самостоятельный пакет Audar с FP32-весами `safetensors`,
 tokenizer, кодом inference и model card:
 

@@ -11,7 +11,7 @@ from pathlib import Path
 from huggingface_hub import HfApi
 
 from kk_ru.config import load_config
-from kk_ru.hub import MODEL_NAME, export_bundle, sha256, write_json
+from kk_ru.hub import MODEL_NAME, comparison_markdown, export_bundle, sha256, write_json
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -45,8 +45,13 @@ def main() -> None:
     (args.output / "evaluation").mkdir()
     for split, report in evaluations.items():
         write_json(args.output / "evaluation" / f"flores-plus-{split}.json", report)
+    comparison = json.loads((ROOT / "docs/huggingface/benchmark-results.json").read_text())
+    write_json(args.output / "evaluation/comparison.json", comparison)
     card = (ROOT / "docs/huggingface/model-card.md").read_text()
-    (args.output / "README.md").write_text(card.replace("{{REPO_ID}}", args.repo_id))
+    card = card.replace("{{REPO_ID}}", args.repo_id).replace(
+        "{{BENCHMARK_TABLE}}", comparison_markdown(comparison)
+    )
+    (args.output / "README.md").write_text(card)
     versions = {
         name: importlib.metadata.version(name)
         for name in ("torch", "sentencepiece", "PyYAML", "safetensors", "huggingface_hub")
